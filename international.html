@@ -2470,6 +2470,8 @@ html body .hero-zone:has(#pwMore) > header.hero{padding-bottom:8vh !important;}
 /* Linkus video: the thumbnail shading must not sit over the playing video (it was catching every click) */
 .lk-video::after{pointer-events:none;}
 .lk-video:has(> iframe)::after{display:none !important;}
+html.ezy-lock, html.ezy-lock body{overscroll-behavior:none;}
+html.ezy-lock .try-modal{overscroll-behavior:contain;}
 </style>
 <script>
 (function(){var t="dark";try{var s=localStorage.getItem("ezy-theme");if(s==="light"||s==="dark")t=s;}catch(e){}
@@ -3027,6 +3029,21 @@ window.ezyEnqSent=(function(){ var K='ezy-enq-sent', DAYS=30;
   var t; function later(){ clearTimeout(t); t=setTimeout(all,30); }
   if('MutationObserver' in window){ new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true}); }
   window.addEventListener('resize',later); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(all); all();
+})();
+
+/* Forms: while an enquiry form (or any pop-up) is open, the page behind it can't scroll */
+(function(){
+  var ms=[].slice.call(document.querySelectorAll('.try-modal')); if(!ms.length) return;
+  var locked=false, y=0, b=document.body, h=document.documentElement;
+  function sync(){
+    var open=ms.some(function(m){ return m.classList.contains('is-open'); });
+    if(open && !locked){ locked=true; y=window.pageYOffset; var sb=window.innerWidth-h.clientWidth;
+      h.classList.add('ezy-lock'); b.style.position='fixed'; b.style.top=(-y)+'px'; b.style.left='0'; b.style.right='0'; b.style.width='100%'; if(sb>0) b.style.paddingRight=sb+'px'; }
+    else if(!open && locked){ locked=false; h.classList.remove('ezy-lock');
+      b.style.position=''; b.style.top=''; b.style.left=''; b.style.right=''; b.style.width=''; b.style.paddingRight='';
+      var hb=h.style.scrollBehavior; h.style.scrollBehavior='auto'; window.scrollTo(0,y); h.style.scrollBehavior=hb; }
+  }
+  var mo=new MutationObserver(sync); ms.forEach(function(m){ mo.observe(m,{attributes:true, attributeFilter:['class']}); });
 })();
 </script>
 </body>
