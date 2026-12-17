@@ -2812,8 +2812,8 @@ html body .lk-cta.lk-cta-a{margin:0 0 26px !important;}
 /* Footer logo link */
 .footer-logo-link{display:inline-block; line-height:0;}
 .footer-logo-link:focus-visible{outline:2px solid #C6E35A; outline-offset:4px; border-radius:6px;}
-/* Enquiry form: Continue full width, above Add more numbers */
-html body .cf-nums-act{flex-direction:column-reverse !important; align-items:stretch !important; gap:10px !important;}
+/* Enquiry form: Add more numbers, then Continue at the bottom, both full width */
+html body .cf-nums-act{flex-direction:column !important; align-items:stretch !important; gap:10px !important;}
 html body .cf-nums-act .btn{width:100% !important; max-width:none !important; margin-left:0 !important; flex:none !important;}
 
 /* Search button: circle that grows into a "Search" pill once something is typed */
@@ -2825,6 +2825,33 @@ html body .calc-card.has-text .bar-search{box-shadow:0 6px 18px rgba(198,227,90,
 html body .calc-card.has-text .bar-search .bs-lbl{max-width:90px; margin-left:7px; opacity:1; transform:none; transition:max-width .5s cubic-bezier(.22,1,.36,1), margin-left .5s cubic-bezier(.22,1,.36,1), opacity .35s ease .12s, transform .5s cubic-bezier(.22,1,.36,1) .05s;}
 @media (max-width:640px){ html body .bar-search .bs-lbl{font-size:0.88rem;} html body .calc-card.has-text .bar-search .bs-lbl{margin-left:5px;} }
 @media (prefers-reduced-motion: reduce){ html body .bar-search, html body .bar-search .bs-lbl, html body .bar-search svg{transition:none !important;} }
+
+/* Enquiry form on phones: First / Last / Phone + State / Email / Company / message */
+@media (max-width:560px){
+  html body .contact-form > .cf-sum{order:0;}
+  html body .contact-form > .cf-field:has(#cfFirst){order:1; grid-column:1 / -1 !important;}
+  html body .contact-form > .cf-field:has(#cfLast){order:2; grid-column:1 / -1 !important;}
+  html body .contact-form > .cf-field:has(#cfPhone){order:3; grid-column:1 / 2 !important;}
+  html body .contact-form > .cf-state{order:4; grid-column:2 / 3 !important;}
+  html body .contact-form > .cf-email{order:5; grid-column:1 / -1 !important;}
+  html body .contact-form > .cf-field:has(#cfCompany){order:6; grid-column:1 / -1 !important;}
+  html body .contact-form > .cf-team{order:7;}
+  html body .contact-form > .cf-field:has(textarea){order:8;}
+  html body .contact-form > .cf-actions{order:9;}
+}
+/* Enquiry form on wider screens: keep the original layout (First Last / Email State / Company Phone) */
+@media (min-width:561px){
+  html body .contact-form > .cf-sum{order:0;}
+  html body .contact-form > .cf-field:has(#cfFirst){order:1;}
+  html body .contact-form > .cf-field:has(#cfLast){order:2;}
+  html body .contact-form > .cf-email{order:3;}
+  html body .contact-form > .cf-state{order:4;}
+  html body .contact-form > .cf-field:has(#cfCompany){order:5;}
+  html body .contact-form > .cf-field:has(#cfPhone){order:6;}
+  html body .contact-form > .cf-team{order:7;}
+  html body .contact-form > .cf-field:has(textarea){order:8;}
+  html body .contact-form > .cf-actions{order:9;}
+}
 </style>
 <script>
 (function(){var t="dark";try{var s=localStorage.getItem("ezy-theme");if(s==="light"||s==="dark")t=s;}catch(e){}
@@ -3737,10 +3764,10 @@ window.ezyEnqSent=(function(){ var K='ezy-enq-sent', DAYS=30;
       <input type="hidden" name="numbers" id="cfNumbersField" value="">
       <div class="cf-field"><label for="cfFirst">First name</label><input id="cfFirst" name="first_name" type="text" autocomplete="given-name" required aria-describedby="cfFirstErr"><span class="cf-error" id="cfFirstErr"></span></div>
       <div class="cf-field"><label for="cfLast">Last name</label><input id="cfLast" name="last_name" type="text" autocomplete="family-name" required aria-describedby="cfLastErr"><span class="cf-error" id="cfLastErr"></span></div>
-      <div class="cf-field cf-email"><label for="cfEmail">Email address</label><input id="cfEmail" name="email" type="email" autocomplete="email" required aria-describedby="cfEmailErr"><span class="cf-error" id="cfEmailErr"></span></div>
-      <div class="cf-field cf-state"><label for="cfState">State</label><select id="cfState" name="state" autocomplete="address-level1" required aria-describedby="cfStateErr"><option value="" disabled selected>Select</option><option value="ACT" title="Australian Capital Territory">ACT</option><option value="NSW" title="New South Wales">NSW</option><option value="NT" title="Northern Territory">NT</option><option value="QLD" title="Queensland">QLD</option><option value="SA" title="South Australia">SA</option><option value="TAS" title="Tasmania">TAS</option><option value="VIC" title="Victoria">VIC</option><option value="WA" title="Western Australia">WA</option></select><span class="cf-error" id="cfStateErr"></span></div>
-      <div class="cf-field"><label for="cfCompany">Company name</label><input id="cfCompany" name="company" type="text" autocomplete="organization" required aria-describedby="cfCompanyErr"><span class="cf-error" id="cfCompanyErr"></span></div>
       <div class="cf-field"><label for="cfPhone">Phone</label><input id="cfPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" required aria-describedby="cfPhoneErr"><span class="cf-error" id="cfPhoneErr"></span></div>
+      <div class="cf-field cf-state"><label for="cfState">State</label><select id="cfState" name="state" autocomplete="address-level1" required aria-describedby="cfStateErr"><option value="" disabled selected>Select</option><option value="ACT" title="Australian Capital Territory">ACT</option><option value="NSW" title="New South Wales">NSW</option><option value="NT" title="Northern Territory">NT</option><option value="QLD" title="Queensland">QLD</option><option value="SA" title="South Australia">SA</option><option value="TAS" title="Tasmania">TAS</option><option value="VIC" title="Victoria">VIC</option><option value="WA" title="Western Australia">WA</option></select><span class="cf-error" id="cfStateErr"></span></div>
+      <div class="cf-field cf-email"><label for="cfEmail">Email address</label><input id="cfEmail" name="email" type="email" autocomplete="email" required aria-describedby="cfEmailErr"><span class="cf-error" id="cfEmailErr"></span></div>
+      <div class="cf-field"><label for="cfCompany">Company name</label><input id="cfCompany" name="company" type="text" autocomplete="organization" required aria-describedby="cfCompanyErr"><span class="cf-error" id="cfCompanyErr"></span></div>
       <div class="cf-field cf-full cf-team" id="cfTeamWrap" hidden><label for="cfTeam">Team size</label><input id="cfTeam" name="team_size" type="number" inputmode="numeric" min="1" step="1" placeholder="How many people are in your team?" disabled aria-describedby="cfTeamErr"><span class="cf-error" id="cfTeamErr"></span></div>
       <div class="cf-field cf-full"><label for="cfMessage">Tell us what you are looking for</label><textarea id="cfMessage" name="message" required aria-describedby="cfMessageErr"></textarea><span class="cf-error" id="cfMessageErr"></span></div>
       <div class="cf-actions"><button type="submit" class="btn btn-primary">Send message</button></div>
