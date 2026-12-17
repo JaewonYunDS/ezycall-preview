@@ -2624,6 +2624,17 @@ html body .hero-zone:has(#pwMore) > header.hero{padding-bottom:8vh !important;}
 .lk-video:has(> iframe)::after{display:none !important;}
 html.ezy-lock, html.ezy-lock body{overscroll-behavior:none;}
 html.ezy-lock .try-modal{overscroll-behavior:contain;}
+
+/* Home on phones: slightly bigger heading and search bar, full placeholder */
+@media (max-width:640px){
+  html body .hero-zone:has(.rotator) > .hero > .hero-inner{padding-left:14px !important; padding-right:14px !important;}
+  html body .hero-zone:has(.rotator) .hero h1{font-size:min(3rem, calc((100vw - 31px) / 8.3)) !important;}
+  html body .hero-zone:has(.rotator) .calc-wrap{max-width:420px !important;}
+  html body .hero-zone:has(.rotator) .calc-card, html body .hero-zone:has(.rotator) .calc-card .phone-bar{min-height:52px !important; height:52px !important;}
+  html body .hero-zone:has(.rotator) .calc-card .phone-bar{padding-left:14px !important; padding-right:6px !important;}
+  html body .hero-zone:has(.rotator) .calc-card .bar-search{width:40px !important; height:40px !important; min-width:40px !important;}
+  html body .hero-zone:has(.rotator) .calc-card .phone-word-input::placeholder{font-size:var(--ph-fs, 0.88rem) !important;}
+}
 </style>
 <script>
 (function(){var t="dark";try{var s=localStorage.getItem("ezy-theme");if(s==="light"||s==="dark")t=s;}catch(e){}

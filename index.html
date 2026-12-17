@@ -2795,6 +2795,17 @@ html body .hero-zone:has(#pwMore) > header.hero{padding-bottom:8vh !important;}
 .lk-video:has(> iframe)::after{display:none !important;}
 html.ezy-lock, html.ezy-lock body{overscroll-behavior:none;}
 html.ezy-lock .try-modal{overscroll-behavior:contain;}
+
+/* Home on phones: slightly bigger heading and search bar, full placeholder */
+@media (max-width:640px){
+  html body .hero-zone:has(.rotator) > .hero > .hero-inner{padding-left:14px !important; padding-right:14px !important;}
+  html body .hero-zone:has(.rotator) .hero h1{font-size:min(3rem, calc((100vw - 31px) / 8.3)) !important;}
+  html body .hero-zone:has(.rotator) .calc-wrap{max-width:420px !important;}
+  html body .hero-zone:has(.rotator) .calc-card, html body .hero-zone:has(.rotator) .calc-card .phone-bar{min-height:52px !important; height:52px !important;}
+  html body .hero-zone:has(.rotator) .calc-card .phone-bar{padding-left:14px !important; padding-right:6px !important;}
+  html body .hero-zone:has(.rotator) .calc-card .bar-search{width:40px !important; height:40px !important; min-width:40px !important;}
+  html body .hero-zone:has(.rotator) .calc-card .phone-word-input::placeholder{font-size:var(--ph-fs, 0.88rem) !important;}
+}
 </style>
 <script>
 (function(){var t="dark";try{var s=localStorage.getItem("ezy-theme");if(s==="light"||s==="dark")t=s;}catch(e){}
@@ -3372,7 +3383,10 @@ window.ezyEnqSent=(function(){ var K='ezy-enq-sent', DAYS=30;
     ctx.font = (f.fontWeight || '500') + ' ' + f.fontSize + ' ' + f.fontFamily;
     var avail = wordInput.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     var pick = opts[opts.length - 1];
-    for(var i = 0; i < opts.length; i++){ if(ctx.measureText(opts[i]).width <= avail){ pick = opts[i]; break; } }
+    wordInput.style.removeProperty('--ph-fs');
+    var ls0 = parseFloat(f.letterSpacing) || 0, fs0 = parseFloat(f.fontSize), need0 = ctx.measureText(opts[0]).width + ls0 * opts[0].length + 2;
+    if(need0 > avail && fs0 * avail / need0 >= 12){ wordInput.style.setProperty('--ph-fs', (Math.floor(fs0 * avail / need0 * 10) / 10 - 0.1) + 'px'); wordInput.placeholder = opts[0]; return; }
+    for(var i = 0; i < opts.length; i++){ if(ctx.measureText(opts[i]).width + ls0 * opts[i].length + 2 <= avail){ pick = opts[i]; break; } }
     wordInput.placeholder = pick;
   }
   setPlaceholder(); window.addEventListener('resize', setPlaceholder);
