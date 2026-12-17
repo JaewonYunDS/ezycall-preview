@@ -2457,6 +2457,10 @@ html body .pw-actions{display:flex; justify-content:center; flex-wrap:wrap; gap:
 html body:has(#results:not([hidden])) .pw-actions, html body:has(#ideas:not([hidden])) .pw-actions{display:none !important;}
 html body .hero-zone:has(#pwMore) > header.hero{padding-bottom:8vh !important;}
 @media (max-width:640px){ html body .hero-zone:has(#pwMore) > header.hero{padding-bottom:10vh !important;} html body .pw-actions{margin-top:24px !important;} }
+
+/* Linkus video: the thumbnail shading must not sit over the playing video (it was catching every click) */
+.lk-video::after{pointer-events:none;}
+.lk-video:has(> iframe)::after{display:none !important;}
 </style>
 <script>
 (function(){var t="dark";try{var s=localStorage.getItem("ezy-theme");if(s==="light"||s==="dark")t=s;}catch(e){}
