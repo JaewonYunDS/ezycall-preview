@@ -2815,6 +2815,14 @@ html body .lk-cta.lk-cta-a{margin:0 0 26px !important;}
 /* Enquiry form: Continue full width, above Add more numbers */
 html body .cf-nums-act{flex-direction:column-reverse !important; align-items:stretch !important; gap:10px !important;}
 html body .cf-nums-act .btn{width:100% !important; max-width:none !important; margin-left:0 !important; flex:none !important;}
+
+/* Search button: circle that grows into a "Search" pill once something is typed */
+html body .bar-search{transition:width .32s cubic-bezier(.2,.8,.2,1), border-radius .32s ease, background .2s ease; overflow:hidden; border-radius:999px !important; gap:0; white-space:nowrap;}
+html body .bar-search svg{flex:none;}
+html body .bar-search .bs-lbl{display:inline-block; max-width:0; opacity:0; overflow:hidden; font:inherit; font-size:0.95rem; font-weight:700; letter-spacing:0.01em; transition:max-width .32s cubic-bezier(.2,.8,.2,1), opacity .2s ease .08s, margin .32s ease;}
+html body .calc-card.has-text .bar-search .bs-lbl{max-width:90px; opacity:1; margin-left:7px;}
+@media (max-width:640px){ html body .bar-search .bs-lbl{font-size:0.88rem;} html body .calc-card.has-text .bar-search .bs-lbl{margin-left:5px;} }
+@media (prefers-reduced-motion: reduce){ html body .bar-search, html body .bar-search .bs-lbl{transition:none;} }
 </style>
 <script>
 (function(){var t="dark";try{var s=localStorage.getItem("ezy-theme");if(s==="light"||s==="dark")t=s;}catch(e){}
@@ -2909,7 +2917,7 @@ document.documentElement.setAttribute("data-theme",t);document.getElementById("t
       </div>
     </div>
     <div class="hero-actions hero-actions-under">
-        <button type="button" class="btn btn-primary" id="heroCheck" data-contact-open>Enquire now</button>
+        <button type="button" class="btn btn-outline" id="heroCheck" data-contact-open>Enquire now</button>
         <a href="get-started.html" class="btn btn-outline">Explore more</a>
     </div>
   </div>
@@ -3128,7 +3136,6 @@ document.addEventListener('DOMContentLoaded', function(){
         <h4>What you pay as the owner</h4>
         <p>As the owner of the number, you pay your service provider, such as Ezycall, for the calls your number receives. The charge is usually based on how long each call lasts.</p>
         <p>For example, when someone calls your 1300 number, they are charged according to their own phone plan. The call is then forwarded to your mobile or landline, and that forwarded part is what you are charged for.</p>
-        <p><a class="faq-link" href="pricing.html">See our plans <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
     </details>
     <details class="faq-item">
@@ -3270,7 +3277,6 @@ window.ezyEnqSent=(function(){ var K='ezy-enq-sent', DAYS=30;
           <li><a href="greetings.html">Professional greetings</a></li>
           <li><a href="international.html">International numbers</a></li>
           <li><a href="linkus.html">Ezycall Linkus</a></li>
-          <li><a href="pricing.html">13, 1300 &amp; 1800 plans</a></li>
           <li><a href="sms.html">SMS plans</a></li>
           
         </ul>
@@ -4026,6 +4032,20 @@ window.ezyEnqSent=(function(){ var K='ezy-enq-sent', DAYS=30;
       var hb=h.style.scrollBehavior; h.style.scrollBehavior='auto'; window.scrollTo(0,y); h.style.scrollBehavior=hb; }
   }
   var mo=new MutationObserver(sync); ms.forEach(function(m){ mo.observe(m,{attributes:true, attributeFilter:['class']}); });
+})();
+
+/* Search bar: once something is typed, the round search button grows into a "Search" pill */
+(function(){
+  var inp=document.getElementById('wordInput'), btn=document.getElementById('barSearch'); if(!inp||!btn) return;
+  var card=btn.closest('.calc-card')||btn.parentNode;
+  var lbl=document.createElement('span'); lbl.className='bs-lbl'; lbl.textContent='Search'; lbl.setAttribute('aria-hidden','true'); btn.appendChild(lbl);
+  function set(){
+    var on=inp.value.trim().length>0;
+    btn.style.removeProperty('width'); var w0=btn.offsetWidth;
+    card.classList.toggle('has-text',on);
+    if(on){ var lw=lbl.scrollWidth; btn.style.setProperty('width',(w0+lw+16)+'px','important'); }
+  }
+  inp.addEventListener('input',set); window.addEventListener('resize',set); set();
 })();
 </script>
 </body>
